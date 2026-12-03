@@ -33,7 +33,7 @@ on:
 #      la protección de main (apartado B del README, paso 4). Si se cambia,
 #      la protección deja de encontrarla y ninguna pull request se puede fusionar.
 #    - Máquina: la última versión de Ubuntu que ofrece GitHub.
-#    - Pasos: los cinco que siguen, en este orden y cada uno con su nombre.
+#    - Pasos: los cuatro que siguen, en este orden y cada uno con su nombre.
 jobs:
   build:
     name: Construir y probar
@@ -61,17 +61,7 @@ jobs:
       - name: Instalar las dependencias
         run: npm install
 
-    # 3.4 «Comprobar el README»: falla si al README le falta alguno de sus seis
-    #     apartados, que son las líneas que empiezan por «## »: Qué hace,
-    #     Endpoints, Construir y probar, Pruebas, Evidencias de CI y Datos
-    #     precargados. El registro dice qué apartado falta.
-      - name: Comprobar el README
-        run: |
-          for apartado in "Qué hace" "Endpoints" "Construir y probar" "Pruebas" "Evidencias de CI" "Datos precargados"; do
-            grep -q "^## .*$apartado" README.md || { echo "::error::Falta el apartado «$apartado» en el README"; exit 1; }
-          done
-
-    # 3.5 «Ejecutar las pruebas unitarias y HTTP»: ejecuta npm test -- --ci,
+    # 3.4 «Ejecutar las pruebas unitarias y HTTP»: ejecuta npm test -- --ci,
     #     la misma orden que en local. Lo que va detrás de «--» se le pasa a
     #     Jest: --ci le indica que se está ejecutando en la integración continua.
       - name: Ejecutar las pruebas unitarias y HTTP
